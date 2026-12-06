@@ -22,18 +22,23 @@ dns:
     #- 77.88.8.1
     - 80.71.208.214
     - 83.136.112.246
-  nameserver:
-    - https://cloudflare-dns.com/dns-query
-    #- https://dns.google/dns-query
-    #- https://common.dot.dns.yandex.net/dns-query
+  
      
   nameserver-policy:
     'rule-set:mybest_ads': rcode://success # блокировка запроса днс рекламы   
     #'rule-set:geo-blocked': 'https://1.1.1.1/dns-query#disable-ipv6=true' # оставляем только ipv4 там где это нужно 
     #'rule-set:gemini': 'https://1.1.1.1/dns-query#disable-ipv6=true'
+    'rule-set:youtube': 'https://1.1.1.1/dns-query#disable-ipv4=true'
+    'rule-set:meta': 'https://1.1.1.1/dns-query#disable-ipv4=true'
+    'rule-set:telegram': 'https://1.1.1.1/dns-query#disable-ipv4=true'
     'rule-set:geo-blocked': '10.2.0.1#PROXY&disable-ipv6=true'
     'rule-set:gemini': '10.2.0.1#PROXY&disable-ipv6=true'
     #'rule-set:gemini': 'https://dns.comss.one/dns-query#disable-ipv6=true' # костыль если gemini не работает
+  nameserver:
+    - https://1.1.1.1/dns-query
+    #- https://8.8.8.8/dns-query
+    #- https://common.dot.dns.yandex.net/dns-query
+
 keep-alive-idle: 120
 keep-alive-interval: 60
 find-process-mode: off
@@ -111,7 +116,7 @@ rule-providers:
     interval: 86400
     path: ./ruleset/gemini.mrs
   
-  #youtube:
+  youtube:
     #behavior: domain
     #type: http
     #format: mrs
@@ -135,6 +140,14 @@ rule-providers:
     url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs"
     interval: 86400
     path: ./ruleset/telegram-ip.mrs
+  meta:
+    behavior: domain
+    type: http
+    format: mrs
+    url: "https://github.com/itdoginfo/allow-domains/releases/latest/download/meta_domain.mrs"
+    interval: 86400
+    path: ./ruleset/meta.mrs
+
 rules:
   
   # - RULE-SET,mybest_ads,REJECT # комментим или удаляем, т.к.мы уже сделали блокировку через DNS запросы 
@@ -142,8 +155,8 @@ rules:
   - DOMAIN-SUFFIX,uxfeedback.ru,REJECT
   - DOMAIN-SUFFIX,protonvpn.com,WARP
   - DOMAIN-SUFFIX,cloudfront.net,PROXY
-  - RULE-SET,telegram,PROXY
-  - RULE-SET,telegram-ip,PROXY,no-resolve
+  #- RULE-SET,telegram,PROXY
+  #- RULE-SET,telegram-ip,PROXY,no-resolve
   - RULE-SET,gemini,PROXY
   - RULE-SET,geo-blocked,PROXY
   - MATCH,DIRECT
