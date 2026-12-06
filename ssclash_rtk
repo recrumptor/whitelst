@@ -141,6 +141,14 @@ rule-providers:
     url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs"
     interval: 86400
     path: ./ruleset/telegram-ip.mrs
+  telegram-ip4: #заблокировать ип4 для приложения
+    behavior: ipcidr
+    type: http
+    format: text
+    #url: https://core.telegram.org/resources/cidr.txt
+    url: "https://raw.githubusercontent.com/itdoginfo/allow-domains/refs/heads/main/Subnets/IPv4/telegram.lst"
+    interval: 86400
+    path: ./ruleset/telegram-ip4.list
   meta:
     behavior: domain
     type: http
@@ -157,6 +165,7 @@ rules:
   - DOMAIN-SUFFIX,protonvpn.com,WARP
   - DOMAIN-SUFFIX,cloudfront.net,PROXY
   #- RULE-SET,telegram,PROXY
+  - RULE-SET,telegram-ip4,REJECT
   #- RULE-SET,telegram-ip,PROXY,no-resolve
   - RULE-SET,gemini,PROXY
   - RULE-SET,geo-blocked,PROXY
